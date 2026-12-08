@@ -45,14 +45,17 @@ appendix.
 
 ## CSV fingerprints (SHA-256, NumPy 2.5.5)
 
+Line endings are converted to LF before hashing, so a copy whose line endings Git
+changed still matches. Alan's confirmation CSVs for 4346-4348 match these.
+
 | Seed | SHA-256 of `dataset.csv` |
 | ---: | --- |
-| 3346 | `8e91daec4ad8cc671ffd36938ce8c7e650faa30fd72f6c1fc32d73271647a7d7` |
-| 3347 | `d47816125f4a4430c821396c647bda3cb933ff8037a9a4699bb3925813927ba6` |
-| 3348 | `28e8520d7883e0ba61319fa768b119c62718aae962aac056b5994890413be6e3` |
-| 4346 | `88e6ae3ae055295535fe20d9e27f1b5b2fa6c37a50deea5a6886a00f34e56fe2` |
-| 4347 | `92fefe7460cd54fc0d1aaf1baa9c47a5442571b4cc7f12996d80d4bd713f4cbb` |
-| 4348 | `9a2926fc3d05e765bd27bfc017c0d90b917fc4fdec79a117246e41a75bca4f06` |
+| 3346 | `f834dd9e14923fa0e558938f9580dd63d10639f1177433c3c7a62e648036dac4` |
+| 3347 | `66d479163b5114cc5418e5b62282ea4d71ed8f24d5bf82b061d72ba152372410` |
+| 3348 | `70076c739d6791728ad2f257b621fc9302acfc5c659166dd283b2e04cff9a1d7` |
+| 4346 | `e059514f3da138346253af9fe373993a7f688e404e962676c8fe51a73db3e494` |
+| 4347 | `e7695f6a4bea1da0a847bf2d0018de10d9cdeac85bfa6303da114d130d29d702` |
+| 4348 | `d17b5fa88187d30245a622d363cac19b349dc8cad59025bd6fd71faef9e31bb2` |
 
 ## How to Reproduce
 

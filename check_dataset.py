@@ -23,7 +23,7 @@ SPLITS = ("train", "validation", "test")
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def check_seed(seed: int, output_dir: Path, n_outbreaks: int) -> dict:
