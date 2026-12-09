@@ -1,18 +1,18 @@
 # EpiLab synthetic training dataset
 
 This reproducible starter dataset contains simulated SIR outbreaks with known
-transmission parameters. It contains no personal or clinical records. The
+transmission parameters. These datasets contain no personal or clinical records. The
 simulation settings remain project assumptions to review with the team.
 
-## Generate
+## How to Generate
 
-Run from the EpiLab workspace root with NumPy installed:
+1. Run from the EpiLab workspace root with NumPy installed:
 
 ```powershell
 python -m data.generate_epilab_dataset --output data/epilab_synthetic_5000.csv --seed 3346
 ```
 
-The default is 5,000 independent outbreaks. `--num-outbreaks` changes the size,
+2. The default is 5,000 independent outbreaks. `--num-outbreaks` changes the size,
 and `--reporting-probability` changes independent case reporting. The original
 direct-script entry point is also supported:
 
@@ -20,9 +20,15 @@ direct-script entry point is also supported:
 python data/generate_epilab_dataset.py --num-outbreaks 100 --output data/smoke.csv
 ```
 
-The generator saves a sibling `.metadata.json` file containing the configuration,
+3. The generator saves a sibling `.metadata.json` file containing the configuration,
 seed, beta range, requested split fractions, and actual split sizes. Keep this
 sidecar with its CSV. Generated files are excluded from version control.
+
+## How to Verify
+
+Using `python -m data.check_dataset` checks all six project datasets. Check
+[DATASET_SUMMARY.md](DATASET_SUMMARY.md). Exact counts depend on the NumPy version,
+so record it, and compare CSV fingerprints rather than metadata.
 
 ## CSV columns
 
@@ -30,17 +36,17 @@ sidecar with its CSV. Generated files are excluded from version control.
 | --- | --- |
 | `outbreak_id` | Unique simulated outbreak identifier |
 | `split` | `train`, `validation`, or `test` |
-| `day_01` through `day_21` | Reported **new infections** on each day, as nonnegative integers |
+| `day_01` through `day_21` | Reported new infections on each day, as nonnegative integers |
 | `beta` | Known daily transmission parameter; supervised regression target |
 
 Default split sizes are 3,500 training, 750 validation, and 750 test outbreaks.
 The split is a seeded permutation of outbreak identities. Sizes are floored,
-with the remainder assigned to test; small datasets retain at least one example
+with the remainder assigned to test. Small datasets retain at least one example
 in each split. A dataset must contain at least three outbreaks.
 
 ## Default simulation assumptions
 
-- Population: 100,000; initially infectious: 10; initially recovered: 0.
+- Population: 100,000. Initially infectious: 10. Initially recovered: 0.
 - Recovery rate: `gamma = 0.1` per day.
 - A constant true `beta` is drawn uniformly from `[0.08, 0.45)` for each outbreak.
 - Each new infection is reported independently with probability `0.70`.
@@ -56,17 +62,6 @@ The baseline uses a deterministic recursion of expected daily flows with the
 same hazards; this is a mean-field approximation to the stochastic generator.
 
 ## Python interface
-
-```python
-from data.dataset import generate_dataset, load_dataset, save_dataset
-from simulator.sir import SIRConfig
-
-dataset = generate_dataset(n_outbreaks=100, seed=3346, config=SIRConfig())
-save_dataset(dataset, "data/smoke.csv")
-loaded = load_dataset("data/smoke.csv")
-train_counts = loaded.counts[loaded.split == "train"]
-train_beta = loaded.beta[loaded.split == "train"]
-```
 
 The loader validates the CSV schema, nonnegative integer counts, nonnegative
 finite beta labels, recognized split names, and unique outbreak identities.
